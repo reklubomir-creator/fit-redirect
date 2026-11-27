@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>RADAR HUBEŇOUR – místní záloha</title></head>
+<body><main><h1>Místní záloha RADAR HUBEŇOUR</h1>
+<p>Otevři tuto stránku ve stejném prohlížeči a profilu, ve kterém jsi používal původní web. Záloha se stáhne do zařízení.</p>
+<button id="backup" type="button">Stáhnout místní historii</button><p id="status" role="status"></p>
+<p>Zálohu můžeš po přihlášení načíst v nové administraci pod volbou Importovat zálohu. Import doplní chybějící záznamy. Odlišné hodnoty u existujících záznamů lze porovnat přímo v souboru.</p>
+<a href="https://fit.lubarek.cz/">Otevřít RADAR HUBEŇOUR</a></main>
+<script>
+document.getElementById('backup').addEventListener('click', () => {
+  const status = document.getElementById('status');
+  try {
+    const saved = localStorage.getItem('radar-v1');
+    if (!saved) {
+      status.textContent = 'V tomto profilu prohlížeče není uložená místní historie.';
+      return;
+    }
+    const url = URL.createObjectURL(new Blob([saved], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'radar-mistni-zaloha.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    status.textContent = 'Záloha byla připravena ke stažení.';
+  } catch {
+    status.textContent = 'Místní úložiště se nepodařilo přečíst.';
+  }
+});
+</script></body></html>
